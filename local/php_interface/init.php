@@ -9,3 +9,27 @@ if (file_exists(__DIR__ . '/../App/autoload.php'))
 {
     require_once __DIR__ . '/../App/autoload.php';
 }
+
+use App\Booking\Event\ElementHandler;
+use App\UserTypes\ProcedureBookingProperty;
+use Bitrix\Main\EventManager;
+
+$eventManager = EventManager::getInstance();
+
+$eventManager->addEventHandler(
+    'iblock',
+    'OnIBlockPropertyBuildList',
+    [ProcedureBookingProperty::class, 'GetUserTypeDescription']
+);
+
+$eventManager->addEventHandler(
+    'iblock',
+    'OnAfterIBlockElementAdd',
+    [ElementHandler::class, 'onAfterElementAdd']
+);
+
+$eventManager->addEventHandler(
+    'iblock',
+    'OnAfterIBlockElementUpdate',
+    [ElementHandler::class, 'onAfterElementUpdate']
+);
