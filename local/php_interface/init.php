@@ -11,6 +11,7 @@ if (file_exists(__DIR__ . '/../App/autoload.php'))
 }
 
 use App\Booking\Event\ElementHandler;
+use App\Timeman\Event\WorkdayConfirmHandler;
 use App\UserTypes\ProcedureBookingProperty;
 use Bitrix\Main\EventManager;
 
@@ -32,4 +33,10 @@ $eventManager->addEventHandler(
     'iblock',
     'OnAfterIBlockElementUpdate',
     [ElementHandler::class, 'onAfterElementUpdate']
+);
+
+$eventManager->addEventHandler(
+    'main',
+    'OnEpilog',
+    [WorkdayConfirmHandler::class, 'onEpilog']
 );

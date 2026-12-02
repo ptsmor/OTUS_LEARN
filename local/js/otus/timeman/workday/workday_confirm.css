@@ -1,0 +1,37 @@
+.otus-workday-confirm-popup .popup-window {
+    border-radius: 8px;
+}
+
+.otus-workday-confirm-popup .popup-window-titlebar {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 40px 14px 18px;
+}
+
+.otus-workday-confirm-popup .popup-window-content {
+    padding: 8px 18px 18px;
+}
+
+.otus-workday-confirm__inner {
+    text-align: center;
+}
+
+.otus-workday-confirm__text {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #333;
+}
+
+.otus-workday-confirm-popup .popup-window-buttons {
+    display: flex;
+    justify-content: center;
+    padding: 0 18px 16px;
+}
+
+.otus-workday-confirm-popup .otus-workday-confirm__submit {
+    min-width: 200px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
