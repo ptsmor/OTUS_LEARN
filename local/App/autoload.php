@@ -1,13 +1,13 @@
 <?php
 
 spl_autoload_register(static function (string $className): void {
-    if (!str_contains($className, 'App'))
+    if (!str_starts_with($className, 'App\\'))
     {
         return;
     }
 
-    $className = str_replace('App', '', $className);
-    $className = str_replace('\\', '/', $className);
+    $className = substr($className, 4);
+    $className = '/' . str_replace('\\', '/', $className);
 
     $filePath = __DIR__ . $className . '.php';
 

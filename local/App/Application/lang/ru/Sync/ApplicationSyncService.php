@@ -1,0 +1,3 @@
+<?php
+
+$MESS['OTUS_APP_SYNC_CURRENCY_DEFAULT'] = 'RUB';

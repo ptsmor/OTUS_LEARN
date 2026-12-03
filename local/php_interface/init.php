@@ -15,6 +15,8 @@ if (file_exists(__DIR__ . '/classes/Dadata.php'))
     require_once __DIR__ . '/classes/Dadata.php';
 }
 
+use App\Application\Event\ApplicationElementHandler;
+use App\Application\Event\DealSyncHandler;
 use App\Booking\Event\ElementHandler;
 use App\Timeman\Event\WorkdayConfirmHandler;
 use App\UserTypes\ProcedureBookingProperty;
@@ -44,4 +46,28 @@ $eventManager->addEventHandler(
     'main',
     'OnEpilog',
     [WorkdayConfirmHandler::class, 'onEpilog']
+);
+
+$eventManager->addEventHandler(
+    'iblock',
+    'OnAfterIBlockElementAdd',
+    [ApplicationElementHandler::class, 'onAfterElementAdd']
+);
+
+$eventManager->addEventHandler(
+    'iblock',
+    'OnBeforeIBlockElementUpdate',
+    [ApplicationElementHandler::class, 'onBeforeElementUpdate']
+);
+
+$eventManager->addEventHandler(
+    'iblock',
+    'OnAfterIBlockElementUpdate',
+    [ApplicationElementHandler::class, 'onAfterElementUpdate']
+);
+
+$eventManager->addEventHandlerCompatible(
+    'crm',
+    'OnBeforeCrmDealUpdate',
+    [DealSyncHandler::class, 'onBeforeDealUpdate']
 );
