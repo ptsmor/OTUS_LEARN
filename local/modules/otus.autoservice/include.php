@@ -16,4 +16,5 @@ Loader::registerAutoLoadClasses('otus.autoservice', [
     'Otus\\Autoservice\\Event\\DealVehicleUiHandler' => 'lib/Event/DealVehicleUiHandler.php',
     'Otus\\Autoservice\\Controller\\DealGarage' => 'lib/Controller/DealGarage.php',
     'Otus\\Autoservice\\Agent\\StockSyncAgent' => 'lib/Agent/StockSyncAgent.php',
+    'Otus\\Autoservice\\Rest\\VehicleService' => 'lib/Rest/VehicleService.php',
 ]);

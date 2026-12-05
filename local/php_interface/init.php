@@ -21,8 +21,18 @@ use App\Booking\Event\ElementHandler;
 use App\Timeman\Event\WorkdayConfirmHandler;
 use App\UserTypes\ProcedureBookingProperty;
 use Bitrix\Main\EventManager;
+use Bitrix\Main\Loader;
+use Otus\Autoservice\Rest\VehicleService;
 
 $eventManager = EventManager::getInstance();
+
+if (Loader::includeModule('rest') && Loader::includeModule('otus.autoservice')) {
+    AddEventHandler(
+        'rest',
+        'OnRestServiceBuildDescription',
+        [VehicleService::class, 'onRestServiceBuildDescription']
+    );
+}
 
 $eventManager->addEventHandler(
     'iblock',
